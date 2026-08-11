@@ -86,11 +86,12 @@ async function runFullTestSuite() {
     assert(followupRes.status === 201, 'Add Customer Follow-up Note');
 
     // 4. Inventory Product Master & Stock Movements
+    const testSku = `SUITE-PROD-${Date.now()}`;
     const createProdRes = await fetch(`http://localhost:${PORT}/api/products`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({
-        sku: 'SUITE-TEST-PROD-1',
+        sku: testSku,
         name: 'Enterprise Router Gateway',
         description: 'Multi-WAN gigabit security router',
         price: 899.00,
@@ -107,13 +108,14 @@ async function runFullTestSuite() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({
-        sku: 'SUITE-TEST-PROD-1',
+        sku: testSku,
         name: 'Duplicate Product',
         price: 100,
         stockQuantity: 5
       })
     });
     assert(dupSkuRes.status === 400, 'Duplicate SKU Rejection (400)');
+
 
     // Manual Stock Movement (OUT 5 units)
     const stockOutRes = await fetch(`http://localhost:${PORT}/api/products/${testProduct.id}/stock`, {
