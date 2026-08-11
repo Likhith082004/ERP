@@ -4,6 +4,7 @@ import { config } from './config.js';
 import { authRouter } from './auth.js';
 import { customersRouter } from './customers.js';
 import { productsRouter } from './products.js';
+import { challansRouter } from './challans.js';
 
 export const app = express();
 
@@ -27,6 +28,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 app.use('/api/auth', authRouter);
 app.use('/api/customers', customersRouter);
 app.use('/api/products', productsRouter);
+app.use('/api/challans', challansRouter);
 
 // Global Error Handler
 app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
@@ -35,5 +37,6 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   const message = err.message || 'Internal Server Error';
   res.status(status).json({ error: message });
 });
+
 
 
