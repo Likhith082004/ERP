@@ -1,0 +1,102 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String             @id @default(uuid())
+  email            String             @unique
+  passwordHash     String
+  name             String
+  role             String             @default("SALES") // ADMIN, SALES, MANAGER, WAREHOUSE
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  customerFollowups CustomerFollowup[]
+  stockMovements   StockMovement[]
+  challans         Challan[]
+}
+
+model Customer {
+  id         String             @id @default(uuid())
+  name       String
+  company    String?
+  email      String?
+  phone      String?
+  address    String?
+  status     String             @default("LEAD") // LEAD, ACTIVE, INACTIVE
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  followups  CustomerFollowup[]
+  challans   Challan[]
+}
+
+model CustomerFollowup {
+  id          String   @id @default(uuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  note        String
+  date        DateTime @default(now())
+  createdById String?
+  createdBy   User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+}
+
+model Product {
+  id            String          @id @default(uuid())
+  sku           String          @unique
+  name          String
+  description   String?
+  price         Float           @default(0.0)
+  stockQuantity Int             @default(0)
+  minStockLevel Int             @default(5)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  stockMovements StockMovement[]
+  challanItems  ChallanItem[]
+}
+
+model StockMovement {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity    Int // Positive for IN, Negative or Positive depending on context (IN, OUT, ADJUSTMENT)
+  type        String // IN, OUT, ADJUSTMENT
+  reference   String? // e.g., Challan #, Purchase Order #
+  note        String?
+  createdById String?
+  createdBy   User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+}
+
+model Challan {
+  id            String        @id @default(uuid())
+  challanNumber String        @unique
+  customerId    String
+  customer      Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  status        String        @default("DRAFT") // DRAFT, CONFIRMED, CANCELLED
+  totalAmount   Float         @default(0.0)
+  notes         String?
+  createdById   String?
+  createdBy     User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  confirmedAt   DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  items         ChallanItem[]
+}
+
+model ChallanItem {
+  id          String   @id @default(uuid())
+  challanId   String
+  challan     Challan  @relation(fields: [challanId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  productName String // Snapshot of product name
+  unitPrice   Float
+  quantity    Int
+  subtotal    Float
+}
