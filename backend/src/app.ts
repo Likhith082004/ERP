@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { config } from './config.js';
+import { authRouter } from './auth.js';
 
 export const app = express();
 
@@ -20,6 +21,9 @@ app.get('/api/health', (_req: Request, res: Response) => {
   });
 });
 
+// Authentication Routes
+app.use('/api/auth', authRouter);
+
 // Global Error Handler
 app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   console.error('Unhandled Server Error:', err);
@@ -27,3 +31,4 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   const message = err.message || 'Internal Server Error';
   res.status(status).json({ error: message });
 });
+
