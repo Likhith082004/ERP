@@ -208,5 +208,15 @@ curl -X POST http://localhost:5000/api/challans/<CHALLAN_ID>/confirm \
 
 ---
 
-## License & Evaluation Notice
-Developed as an official technical evaluation case study for enterprise ERP systems architecture.
+## Documentation & Evaluation Files
+
+All detailed documentation files are organized inside the [`documents/`](file:///c:/Users/likhi/ERP/documents) folder:
+
+- [`documents/requirements.md`](file:///c:/Users/likhi/ERP/documents/requirements.md): Software Requirements Specification (SRS), business rules, & functional specs.
+- [`documents/file_structure_and_defense.md`](file:///c:/Users/likhi/ERP/documents/file_structure_and_defense.md): File-by-file defense guide mapping every file's purpose & responsibilities.
+- [`documents/pre_seeded_credentials.md`](file:///c:/Users/likhi/ERP/documents/pre_seeded_credentials.md): Seed accounts (`ADMIN`, `SALES`, `MANAGER`, `WAREHOUSE`) & RBAC permission matrix.
+- [`documents/git_commits.md`](file:///c:/Users/likhi/ERP/documents/git_commits.md): Complete Git commit history & phase breakdown log.
+- [`documents/implementation_walkthrough.md`](file:///c:/Users/likhi/ERP/documents/implementation_walkthrough.md): Implementation plan walkthrough across all 7 phases.
+- [`documents/tech_stack.md`](file:///c:/Users/likhi/ERP/documents/tech_stack.md): Technology stack overview & minimal modular architecture justification.
+- [`documents/running_commands.md`](file:///c:/Users/likhi/ERP/documents/running_commands.md): Step-by-step terminal commands for setup, seeding, running, and testing.
+
